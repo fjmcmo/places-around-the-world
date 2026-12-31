@@ -1,7 +1,16 @@
 import { photos } from "../photos";
-import type { Story, TimelineEvent, TravelNotes } from "../types";
+import { eventScene, storyScene } from "../scenes";
+import type {
+  Destination,
+  Scene,
+  Story,
+  TimelineEvent,
+  TravelNotes,
+} from "../types";
+import { findStory } from "./find";
+import { sources } from "./sources";
 
-export const valenciaTimeline: TimelineEvent[] = [
+const timeline: TimelineEvent[] = [
   {
     id: "valentia",
     years: "138 BC",
@@ -16,20 +25,6 @@ export const valenciaTimeline: TimelineEvent[] = [
     photo: photos.almoina,
     caption:
       "Roman columns at L'Almoina, the archaeological center beside the cathedral.",
-  },
-  {
-    id: "visigothic",
-    years: "500s–600s",
-    title: "The Visigothic period",
-    summary: "The Church leads a smaller city built from the Roman one.",
-    text: [
-      "As Roman authority faded, bishops became the city's most important figures. A cathedral complex grew near the old forum, close to where Saint Vincent was believed to have been martyred in 304.",
-      "In the mid-500s Bishop Justinian repaired churches and hosted a church council. Much of the building stone was taken from Roman monuments.",
-    ],
-    change: "The heart of Valencia shifted from the forum to the church.",
-    figures: [
-      { name: "Bishop Justinian", note: "church leader and builder" },
-    ],
   },
   {
     id: "balansiya",
@@ -146,7 +141,7 @@ export const valenciaTimeline: TimelineEvent[] = [
   },
 ];
 
-export const valenciaStories: Story[] = [
+const stories: Story[] = [
   {
     id: "islamic-history",
     title: "Traces of Balansiya",
@@ -248,7 +243,7 @@ export const valenciaStories: Story[] = [
   },
 ];
 
-export const club = {
+const club = {
   history: [
     "Valencia Football Club was founded in March 1919 by a group of friends who met at the Bar Torino. Its first ground was at Algirós. Mestalla opened on 20 May 1923 and took its name from the irrigation channel that ran beside it.",
     "The 1940s brought three league titles and a feared front line known as the “electric attack”. Two European Fairs Cups followed in the early 1960s, and in 1980 the club won the Cup Winners' Cup on penalties against Arsenal.",
@@ -257,10 +252,6 @@ export const club = {
   stadium: [
     "Mestalla is known for steep stands that push the crowd close to the field. The flood of 1957 damaged it badly, and it was repaired and later expanded.",
     "The club plans to move to a new stadium in summer 2027, so 2026–27 is expected to be the last league season here.",
-  ],
-  supporters: [
-    "Fans call themselves valencianistas, and the club's crest carries the city's bat. During Fallas, match days merge with the festival outside.",
-    "One seat in the stand holds a bronze statue of Vicente Navarro, a supporter who lost his sight but kept coming to matches with his son, who described the play to him.",
   ],
   city: [
     "The club's story follows the city's: the farm channel in its name, the flood, the years of ambition and debt. Leaving Mestalla means leaving a neighborhood that has organized its weekends around soccer for a century.",
@@ -293,7 +284,7 @@ export const club = {
   ],
 };
 
-export const valenciaTravel: { city: TravelNotes; mestalla: TravelNotes } = {
+const travel: { city: TravelNotes; mestalla: TravelNotes } = {
   city: {
     why: "For the old town, the Silk Exchange and paella where it began.",
     goodToKnow: [
@@ -307,4 +298,311 @@ export const valenciaTravel: { city: TravelNotes; mestalla: TravelNotes } = {
       "2026–27 is expected to be the last league season at Mestalla. Check the date of the move before booking.",
     ],
   },
+};
+
+const event = (id: string, changes: Partial<Scene> = {}): Scene => {
+  const found = timeline.find((candidate) => candidate.id === id);
+  if (!found) throw new Error(`Unknown event: ${id}`);
+  return { ...eventScene(found), ...changes };
+};
+const story = (id: string, changes: Partial<Scene> = {}): Scene =>
+  storyScene(findStory(stories, id), changes);
+
+export const mestallaWhy = travel.mestalla.why;
+
+export const valencia: Destination = {
+  slug: "valencia",
+  name: "Valencia",
+  line: "Silk and smoke, oranges and sea light.",
+  hero: {
+    id: "city-at-dawn",
+    photo: photos.valenciaDawn,
+    title: "A city between a garden and the sea",
+    place: "Valencia at first light",
+    text: [
+      "Romans founded it, Muslim farmers watered it, silk merchants made it rich, and a flood gave it the park that now winds through its middle.",
+      "Valencia faces the Mediterranean but has always lived from the fields behind it. That is why its great symbols are an orange, a pan of rice and a very old agreement about water.",
+    ],
+    more: [
+      { title: "Why I want to go", text: [travel.city.why] },
+      { title: "Good to know before going", text: travel.city.goodToKnow },
+    ],
+  },
+  scenes: [
+    story("silk-exchange", {
+      photo: photos.lonja,
+      title: "Palm trees made of stone",
+      place: "La Lonja, the Silk Exchange",
+      more: [
+        {
+          title: "The century that paid for it",
+          text: timeline.find(({ id }) => id === "golden-age")?.text,
+        },
+      ],
+    }),
+    {
+      id: "albufera",
+      photo: photos.albuferaSunset,
+      title: "Where the rice comes from",
+      place: "The Albufera lagoon",
+      text: [
+        "Its Arabic name means “the little sea”. A few miles south of the city, this shallow lagoon is separated from the Mediterranean by a strip of dunes and pines.",
+        "Rice fields surround it, flooded for part of the year. At sunset, boatmen take people out simply to watch the water change color.",
+      ],
+    },
+    story("fallas", {
+      title: "A year of work, burned in a night",
+      place: "The last night of Fallas",
+    }),
+    {
+      id: "falla-monument",
+      photo: photos.falla,
+      title: "A cartoon as tall as a house",
+      place: "A falla monument",
+      text: [
+        "Artists spend most of a year on these towering figures, which poke fun at politicians, celebrities and the neighbors. They stand in the street for only a few days.",
+        "Then comes the fire. Each year the public votes to save one small figure, the ninot indultat or “pardoned puppet”, and it goes to a museum.",
+      ],
+    },
+    {
+      id: "falleras",
+      photo: photos.falleras,
+      title: "Silk on the street",
+      place: "Falleras in festival dress",
+      text: [
+        "The dresses recall the 18th century, when Valencia was a city of silk weavers. Some are still made from patterns kept by local workshops, and a fine one can cost as much as a car.",
+        "During Fallas, thousands of people in these clothes carry flowers to the Virgin, whose giant cloak is built from the bouquets.",
+      ],
+    },
+    {
+      id: "mestalla",
+      photo: photos.mestalla,
+      title: "The last season of an old giant",
+      place: "Mestalla, home of Valencia CF",
+      text: [
+        "Mestalla opened in 1923 and is famous for stands so steep that the crowd seems to hang over the field. It is named after an irrigation channel that ran beside it.",
+        "The club plans to move to a new stadium in summer 2027, so 2026–27 is expected to be its last league season here.",
+      ],
+      more: [
+        {
+          title: "Why I want to go",
+          text: [travel.mestalla.why, ...travel.mestalla.goodToKnow],
+        },
+        { title: "The story of the club", text: club.history },
+        { title: "The stadium", text: club.stadium.slice(0, 1) },
+        {
+          title: "Legendary players",
+          rows: club.players.map(({ name, note }) => ({
+            label: name,
+            text: note,
+          })),
+        },
+        { title: "The club and the city", text: club.city },
+      ],
+    },
+    {
+      id: "empty-seat",
+      photo: photos.mestallaExt,
+      title: "The fan who never leaves",
+      place: "Outside Mestalla",
+      text: [
+        "One seat inside is always taken. It holds a bronze statue of Vicente Navarro, a supporter who lost his sight but kept coming to matches with his son, who described the play to him.",
+        "Fans call themselves valencianistas, and the bat on the club's crest is the same one that watches over the city's coat of arms.",
+      ],
+    },
+    {
+      id: "kempes",
+      photo: photos.kempes,
+      title: "“El Matador”",
+      place: "Mario Kempes",
+      text: [
+        "The Argentine striker arrived in 1976 and was twice the top scorer in Spain. In 1978 he scored two goals in a World Cup final and won it for Argentina.",
+        "Two years later he helped Valencia to the European Cup Winners' Cup, won on penalties against Arsenal.",
+      ],
+    },
+    story("food", {
+      title: "Rice with rules",
+      place: "The paella contest in Sueca, near Valencia",
+    }),
+    {
+      id: "horchata",
+      photo: photos.horchata,
+      title: "Milk from a tiger nut",
+      place: "Horchata and fartons",
+      text: [
+        "It looks like milk, but there is none in it. Horchata is pressed from chufas, small sweet tubers grown in the sandy fields just north of the city.",
+        "Drink it ice cold and dip in a farton, a long soft pastry shaped for the glass. The village of Alboraya is the place to go for it.",
+      ],
+    },
+    story("mediterranean", {
+      title: "A cathedral of vegetables",
+      place: "The Central Market",
+    }),
+    story("islamic-history", {
+      id: "el-carmen",
+      title: "A street shaped by a vanished wall",
+      place: "El Carmen, in the old town",
+      more: [
+        {
+          title: "When the city was Balansiya",
+          text: timeline.find(({ id }) => id === "balansiya")?.text,
+        },
+      ],
+    }),
+    {
+      id: "mascleta",
+      photo: photos.mascleta,
+      title: "Fireworks you feel in your ribs",
+      place: "A mascletà",
+      text: [
+        "At two in the afternoon, when fireworks can hardly be seen, Valencia sets them off anyway. A mascletà is made for the ears and the chest: a rhythm of explosions that builds until the ground shakes.",
+        "In the first weeks of March there is one every day in front of the city hall. The smoke clears, everybody claps, and it is time for lunch.",
+      ],
+    },
+    {
+      id: "beach",
+      photo: photos.beach,
+      title: "The light Sorolla painted",
+      place: "The city beach",
+      text: [
+        "Joaquín Sorolla was born in Valencia in 1863 and kept returning to this shore to paint children, fishermen and white cloth in the sun. He worked outdoors, and grains of sand are said to be stuck in some of the paint.",
+        "Behind the beach, El Cabanyal still has the bright tiled houses of its fishing families.",
+      ],
+    },
+    {
+      id: "palms",
+      photo: photos.beachD,
+      title: "The long walk to the water",
+      place: "Palms near the beach",
+      text: [
+        "For most of its history Valencia kept its distance from the sea. The old town stands a couple of miles inland, and the port and fishing villages were places of their own.",
+        "Now a tram ride joins them. Come in the evening, when the heat drops and the whole city seems to be out for a walk.",
+      ],
+    },
+    story("water-tribunal", {
+      title: "A court for water",
+      place: "The Water Tribunal, Thursdays at noon",
+    }),
+    {
+      id: "boatman",
+      photo: photos.fisher,
+      title: "Moving without a sound",
+      place: "On the Albufera",
+      text: [
+        "The lagoon is so shallow that boatmen can push along the bottom with a long pole. Fishing families have worked it for centuries, and some fishing places are still handed out by drawing lots.",
+        "Eel is the prize. In the village of El Palmar it goes into all i pebre, a stew with garlic and paprika.",
+      ],
+    },
+    story("agriculture", {
+      title: "A house built from the marsh",
+      place: "A barraca at El Palmar",
+    }),
+    {
+      id: "arts-and-sciences",
+      photo: photos.artsNight,
+      title: "A skeleton at the end of a river",
+      place: "City of Arts and Sciences",
+      text: [
+        "White ribs, a giant eye, a helmet with a feather: the opera house, planetarium and science museum look like creatures washed up in shallow pools. Santiago Calatrava, who designed most of them, was born in Valencia.",
+        "They stand in the old bed of the Turia. The river that used to run here was moved after the flood of 1957.",
+      ],
+      more: [
+        {
+          title: "War, flood and reinvention",
+          text: timeline.find(({ id }) => id === "modern")?.text,
+        },
+      ],
+    },
+    story("turia", { place: "The Turia Garden" }),
+    {
+      id: "serranos",
+      photo: photos.serranos,
+      title: "The gate that guarded the Prado",
+      place: "Torres de Serranos",
+      text: [
+        "Finished in 1398, this was the main gate to the city, and later a prison for nobles. It survived when the walls around it came down in 1865.",
+        "During the Civil War it had a stranger job. Masterpieces evacuated from the Prado in Madrid were stored inside, protected from bombs by the thick medieval vaults.",
+      ],
+      more: [
+        {
+          title: "The kingdom behind the gate",
+          text: timeline.find(({ id }) => id === "kingdom")?.text,
+        },
+      ],
+    },
+    event("el-cid", {
+      title: "A warlord's gift",
+      place: "El Cid in Valencia, 1094–1099",
+    }),
+    event("james-i", {
+      title: "The day the city changed hands",
+      place: "9 October 1238",
+    }),
+    {
+      id: "station",
+      photo: photos.nord,
+      title: "Oranges on the roof",
+      place: "Estació del Nord",
+      text: [
+        "Look at the front of this railroad station and you will find ceramic oranges and blossoms among the towers. It opened in 1917, when the fruit was making the region rich.",
+        "Inside, mosaics wish travelers a good journey in several languages.",
+      ],
+      more: [
+        {
+          title: "The city that oranges built",
+          text: timeline.find(({ id }) => id === "industrial")?.text,
+        },
+      ],
+    },
+    {
+      id: "bathhouse",
+      photo: photos.banos,
+      title: "A bathhouse with borrowed stars",
+      place: "Baños del Almirante",
+      text: [
+        "It looks like a Muslim bathhouse, with star-shaped openings and rooms that go from cool to hot. But it was built in the early 1300s, decades after the Christian conquest.",
+        "Some habits were too pleasant to give up. People went on bathing here, in one way or another, until the 20th century.",
+      ],
+    },
+    story("historic-architecture", {
+      id: "cathedral",
+      title: "A cup in a side chapel",
+      place: "Valencia Cathedral",
+    }),
+    event("valentia", {
+      title: "The first Valencia",
+      place: "L'Almoina, beneath the old town",
+      more: [
+        {
+          title: "After the Romans",
+          text: [
+            "As Roman authority faded, bishops became the city's most important figures. A cathedral complex grew near the old forum, close to where Saint Vincent was believed to have been martyred in 304.",
+            "In the mid-500s Bishop Justinian repaired churches and hosted a church council. Much of the building stone was taken from Roman monuments.",
+          ],
+        },
+      ],
+    }),
+    {
+      id: "dusk",
+      photo: photos.albuferaBoats,
+      title: "The last color of the day",
+      place: "The Albufera at dusk",
+      text: [
+        "The stakes and nets belong to fishermen, and the reeds to herons and ducks. The lagoon has shrunk over the centuries as farmers turned its edges into rice fields, and it is now a protected natural park.",
+        "Stay after sunset. For a few minutes the water holds more light than the sky.",
+      ],
+    },
+  ],
+  sources: [
+    sources.valenciaHistory,
+    sources.wikiValencia,
+    sources.unescoLonja,
+    sources.unescoWater,
+    sources.unescoFallas,
+    sources.prado,
+    sources.flood2024,
+    sources.valenciaCf,
+    sources.wikiValenciaCf,
+    sources.newMestalla,
+  ],
 };

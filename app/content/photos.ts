@@ -1,5 +1,42 @@
 // Every photo on the site, with its description and credit.
 import type { Photo } from "./types";
+import romanBridge from "../photos/roman-bridge.jpg";
+import patio from "../photos/patio.jpg";
+import salmorejo from "../photos/salmorejo.jpg";
+import alcazarCordoba from "../photos/alcazar-cordoba.jpg";
+import viana from "../photos/viana.jpg";
+import cordobaStreetD from "../photos/cordoba-street-d.jpg";
+import floresC from "../photos/flores-c.jpg";
+import mezquitaMaqsura from "../photos/mezquita-maqsura.jpg";
+import banuelo from "../photos/banuelo.jpg";
+import partal from "../photos/partal.jpg";
+import sierraNevada from "../photos/sierra-nevada.jpg";
+import ambassadors from "../photos/ambassadors.jpg";
+import kingsHall from "../photos/kings-hall.jpg";
+import generalifeWater from "../photos/generalife-water.jpg";
+import plazaEspana from "../photos/plaza-espana.jpg";
+import plazaEspanaC from "../photos/plaza-espana-c.jpg";
+import triana from "../photos/triana.jpg";
+import trianaC from "../photos/triana-c.jpg";
+import flamenco from "../photos/flamenco.jpg";
+import flamencoC from "../photos/flamenco-c.jpg";
+import feria from "../photos/feria.jpg";
+import feriaB from "../photos/feria-b.jpg";
+import pilatos from "../photos/pilatos.jpg";
+import torreOro from "../photos/torre-oro.jpg";
+import gazpacho from "../photos/gazpacho.jpg";
+import parasol from "../photos/parasol.jpg";
+import cathedralVault from "../photos/cathedral-vault.jpg";
+import alcazarGarden from "../photos/alcazar-garden.jpg";
+import mascleta from "../photos/mascleta.jpg";
+import darroC from "../photos/darro-c.jpg";
+import beach from "../photos/beach.jpg";
+import beachD from "../photos/beach-d.jpg";
+import albuferaSunset from "../photos/albufera-sunset.jpg";
+import albuferaBoats from "../photos/albufera-boats.jpg";
+import fisher from "../photos/fisher.jpg";
+import horchata from "../photos/horchata.jpg";
+import textile from "../photos/textile.jpg";
 import cordobaRiver from "../photos/cordoba-river.jpg";
 import mezquita from "../photos/mezquita.jpg";
 import mihrab from "../photos/mihrab.jpg";
@@ -17,10 +54,8 @@ import tiles from "../photos/tiles.jpg";
 import alcazaba from "../photos/alcazaba.jpg";
 import generalife from "../photos/generalife.jpg";
 import waterStair from "../photos/water-stair.jpg";
-import generalifeView from "../photos/generalife-view.jpg";
 import huerta from "../photos/huerta.jpg";
 import albaicin from "../photos/albaicin.jpg";
-import albaicinWalls from "../photos/albaicin-walls.jpg";
 import albaicinStreet from "../photos/albaicin-street.jpg";
 import casaZafra from "../photos/casa-zafra.jpg";
 import doncellas from "../photos/doncellas.jpg";
@@ -28,7 +63,6 @@ import alcazarA from "../photos/alcazar-a.jpg";
 import alcazarCeiling from "../photos/alcazar-ceiling.jpg";
 import alcazarYeso from "../photos/alcazar-yeso.jpg";
 import giralda from "../photos/giralda.jpg";
-import giraldaC from "../photos/giralda-c.jpg";
 import giraldaD from "../photos/giralda-d.jpg";
 import giraldaView from "../photos/giralda-view.jpg";
 import cathedralInterior from "../photos/cathedral-interior.jpg";
@@ -71,6 +105,302 @@ import mestallaExt from "../photos/mestalla-ext.jpg";
 import kempes from "../photos/kempes.jpg";
 
 export const photos = {
+  romanBridge: {
+    image: romanBridge,
+    alt: "The Roman bridge of Córdoba and the Calahorra Tower reflected in the river",
+    artist: "Rafesmar",
+    source: "https://commons.wikimedia.org/wiki/File:Puente_Romano_Cordoba.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  patio: {
+    image: patio,
+    alt: "A chair among red geraniums and blue pots in a Córdoba patio",
+    artist: "Elena.laps",
+    source: "https://commons.wikimedia.org/wiki/File:Interior_patio_with_chair_and_flowers_at_the_Patio_Festival_in_C%C3%B3rdoba,_Andaluc%C3%ADa,_Spain.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  salmorejo: {
+    image: salmorejo,
+    alt: "A bowl of thick orange salmorejo topped with ham",
+    artist: "P.Lechien",
+    source: "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  },
+  alcazarCordoba: {
+    image: alcazarCordoba,
+    alt: "Pools and hedges in the gardens of the Alcázar of Córdoba, seen from above",
+    artist: "mouridoukos",
+    source: "https://commons.wikimedia.org/wiki/File:Alcazar_Gardens_(21289686511).jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  viana: {
+    image: viana,
+    alt: "A cobbled courtyard with arcades and flowerpots at the Palacio de Viana",
+    artist: "Benjamin Smith",
+    source: "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Palacio_de_Viana_-_05-PC.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  cordobaStreetD: {
+    image: cordobaStreetD,
+    alt: "A narrow, shaded street in the old town of Córdoba",
+    artist: "Julia Kostecka",
+    source: "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_Spain.14_(18558092192).jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  floresC: {
+    image: floresC,
+    alt: "Blue flowerpots on white walls, with the cathedral tower at the end of the lane",
+    artist: "Roberto Composto",
+    source: "https://commons.wikimedia.org/wiki/File:Calleja_de_las_Flores_(52022222682).jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  mezquitaMaqsura: {
+    image: mezquitaMaqsura,
+    alt: "Interlacing arches and mosaics in front of the mihrab of the Mezquita",
+    artist: "Fernando",
+    source: "https://commons.wikimedia.org/wiki/File:Cordoba_Cathedral_2024_-_Maqsura.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  banuelo: {
+    image: banuelo,
+    alt: "Columns and star-shaped skylights in the Bañuelo bathhouse",
+    artist: "Antonio Martínez",
+    source: "https://commons.wikimedia.org/wiki/File:El_Ba%C3%B1uelo._Sala_central.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  partal: {
+    image: partal,
+    alt: "The arcade of the Partal reflected in its pool",
+    artist: "Tesla Delacroix",
+    source: "https://commons.wikimedia.org/wiki/File:Alhambra_El_Partal_(cropped)_(cropped).jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  sierraNevada: {
+    image: sierraNevada,
+    alt: "Granada spread below the snowy Sierra Nevada",
+    artist: "Antonio Cañas Vargas",
+    source: "https://commons.wikimedia.org/wiki/File:(Granada)_2017-01-04_Sierra_Nevada_y_Granada_desde_Sierra_Elvira_(33432961810)_(cropped).jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  ambassadors: {
+    image: ambassadors,
+    alt: "The dark wooden ceiling of the Hall of the Ambassadors, covered in star patterns",
+    artist: "José Luis Filpo Cabana",
+    source: "https://commons.wikimedia.org/wiki/File:Techo_del_Sal%C3%B3n_de_Embajadores_(la_Alhambra),_Granada.jpg",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+  },
+  kingsHall: {
+    image: kingsHall,
+    alt: "A medieval painting of a castle, knights and ladies in the Hall of the Kings",
+    artist: "Junta Granada Informa",
+    source: "https://commons.wikimedia.org/wiki/File:Hall_of_Kings_(Alhambra)_02_(43582419404).jpg",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+  },
+  generalifeWater: {
+    image: generalifeWater,
+    alt: "A long water channel between flowerbeds at the Generalife",
+    artist: "Øyvind Holmstad",
+    source: "https://commons.wikimedia.org/wiki/File:Aa_generalife_water_and_garden_2016.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  plazaEspana: {
+    image: plazaEspana,
+    alt: "The curved brick palace of the Plaza de España in evening light",
+    artist: "Carlos Delgado",
+    source: "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  plazaEspanaC: {
+    image: plazaEspanaC,
+    alt: "A tower of the Plaza de España above its green canal",
+    artist: "Ajay Suresh",
+    source: "https://commons.wikimedia.org/wiki/File:Sevilla-3-6_(48040477207).jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  triana: {
+    image: triana,
+    alt: "The Triana Bridge lit up at night",
+    artist: "Unknown",
+    source: "https://commons.wikimedia.org/wiki/File:Puente_de_Triana_de_noche.jpg",
+    license: "Public domain",
+    licenseUrl: "https://commons.wikimedia.org/wiki/File:Puente_de_Triana_de_noche.jpg",
+  },
+  trianaC: {
+    image: trianaC,
+    alt: "Triana across the Guadalquivir at sunset",
+    artist: "Anual",
+    source: "https://commons.wikimedia.org/wiki/File:Guadalquivir_2010_001.jpg",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  },
+  flamenco: {
+    image: flamenco,
+    alt: "A flamenco dancer raising her hands above her head",
+    artist: "Diego Delso",
+    source: "https://commons.wikimedia.org/wiki/File:Flamenco_en_el_Palacio_Andaluz,_Sevilla,_Espa%C3%B1a,_2015-12-06,_DD_07.JPG",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  flamencoC: {
+    image: flamencoC,
+    alt: "A flamenco singer and dancer face each other on stage",
+    artist: "Diego Delso",
+    source: "https://commons.wikimedia.org/wiki/File:Flamenco_en_el_Palacio_Andaluz,_Sevilla,_Espa%C3%B1a,_2015-12-06,_DD_11.JPG",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  feria: {
+    image: feria,
+    alt: "Strings of green and white lanterns at the Seville Fair",
+    artist: "Torchondo",
+    source: "https://commons.wikimedia.org/wiki/File:SevillaFeriaAbril2007Farolillos.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  feriaB: {
+    image: feriaB,
+    alt: "A horse-drawn carriage passing striped tents at the Seville Fair",
+    artist: "David Sim",
+    source: "https://commons.wikimedia.org/wiki/File:8713078917_2a3dde204c_o_feria_abril.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  pilatos: {
+    image: pilatos,
+    alt: "The marble fountain and arcaded courtyard of the Casa de Pilatos",
+    artist: "chelmsfordblue",
+    source: "https://commons.wikimedia.org/wiki/File:Casa_Pilatos_5384865645_1642bfa658_o.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  torreOro: {
+    image: torreOro,
+    alt: "The Torre del Oro beside the Guadalquivir",
+    artist: "JaimePF55",
+    source: "https://commons.wikimedia.org/wiki/File:Gold_Tower_Guadalquivir_Seville_Tower_Arabic.jpg",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  },
+  gazpacho: {
+    image: gazpacho,
+    alt: "A clay bowl of gazpacho on a checked tablecloth",
+    artist: "Bocadorada",
+    source: "https://commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+  },
+  parasol: {
+    image: parasol,
+    alt: "The wooden waves of the Metropol Parasol lit up at night",
+    artist: "Anual",
+    source: "https://commons.wikimedia.org/wiki/File:Metropolparasolnov2011001.jpg",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  },
+  cathedralVault: {
+    image: cathedralVault,
+    alt: "Ribbed vaults and stained glass inside Seville Cathedral",
+    artist: "Anual",
+    source: "https://commons.wikimedia.org/wiki/File:B%C3%B3veda_crucero_001.jpg",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+  },
+  alcazarGarden: {
+    image: alcazarGarden,
+    alt: "Hedges, palms and a central pool in the gardens of the Real Alcázar",
+    artist: "Daderot",
+    source: "https://commons.wikimedia.org/wiki/File:Jardin_de_los_Poetas_-_Alc%C3%A1zar_of_Seville,_Spain_-_DSC07519.JPG",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  },
+  mascleta: {
+    image: mascleta,
+    alt: "A crowd watching smoke rise from daytime fireworks in Valencia",
+    artist: "Rafa Esteve",
+    source: "https://commons.wikimedia.org/wiki/File:Fallas2017_Masclet%C3%A0_06.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  darroC: {
+    image: darroC,
+    alt: "The Darro river running beneath a bare winter tree",
+    artist: "José Luiz",
+    source: "https://commons.wikimedia.org/wiki/File:Carrera_del_Darro_-_Granada-lighter.jpg",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+  },
+  beach: {
+    image: beach,
+    alt: "People walking along the edge of the sea in Valencia",
+    artist: "Tibor Kovacs",
+    source: "https://commons.wikimedia.org/wiki/File:Valencia_trip9.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  beachD: {
+    image: beachD,
+    alt: "A sandy avenue of palm trees near Valencia's beach",
+    artist: "Tibor Kovacs",
+    source: "https://commons.wikimedia.org/wiki/File:Valencia_trip6.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  albuferaSunset: {
+    image: albuferaSunset,
+    alt: "A purple and gold sunset reflected in the Albufera lagoon",
+    artist: "Kumarmp82",
+    source: "https://commons.wikimedia.org/wiki/File:Magnificent_sunset_in_Albufera_lake,_Valencia.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  albuferaBoats: {
+    image: albuferaBoats,
+    alt: "Reeds and fishing stakes in the Albufera at dusk",
+    artist: "Iforner",
+    source: "https://commons.wikimedia.org/wiki/File:Albufera_embarcadero.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  },
+  fisher: {
+    image: fisher,
+    alt: "A boatman poling through the Albufera lagoon",
+    artist: "kurtxio",
+    source: "https://commons.wikimedia.org/wiki/File:Pescador_albufera.jpg",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+  },
+  horchata: {
+    image: horchata,
+    alt: "A tall glass of horchata with sugared pastries",
+    artist: "Photocapy",
+    source: "https://commons.wikimedia.org/wiki/File:Horchata_de_chufa_2.jpg",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+  },
+  textile: {
+    image: textile,
+    alt: "A silk textile with a band of gold Arabic script on red",
+    artist: "Unknown weaver",
+    source: "https://commons.wikimedia.org/wiki/File:Nasrid_Dynasty_Textile_Fragment.jpg",
+    license: "CC0",
+    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  },
   cordobaRiver: {
     image: cordobaRiver,
     alt: "The Mosque-Cathedral rising above Córdoba, seen across the Guadalquivir and the Roman bridge",
@@ -207,14 +537,6 @@ export const photos = {
     license: "CC BY-SA 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
   },
-  generalifeView: {
-    image: generalifeView,
-    alt: "Carved plaster and arched windows in the viewpoint of the Generalife",
-    artist: "José Luiz",
-    source: "https://commons.wikimedia.org/wiki/File:Mirador_del_Patio_de_la_Acequia_-_Generalife.JPG",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-  },
   huerta: {
     image: huerta,
     alt: "The Generalife's kitchen gardens, with the Alhambra beyond",
@@ -230,14 +552,6 @@ export const photos = {
     source: "https://commons.wikimedia.org/wiki/File:El_Albayz%C3%ADn_panorama_(2010).jpg",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0",
-  },
-  albaicinWalls: {
-    image: albaicinWalls,
-    alt: "Medieval walls crossing the hillside of the Albaicín",
-    artist: "R Prazeres",
-    source: "https://commons.wikimedia.org/wiki/File:Albaicin_walls_DSCF1932.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
   },
   albaicinStreet: {
     image: albaicinStreet,
@@ -292,14 +606,6 @@ export const photos = {
     alt: "Brick lattice patterns and paired windows on the shaft of the Giralda",
     artist: "R Prazeres",
     source: "https://commons.wikimedia.org/wiki/File:Giralda_DSCF3774.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-  },
-  giraldaC: {
-    image: giraldaC,
-    alt: "The Giralda's Renaissance belfry against a blue sky",
-    artist: "Alvesgaspar",
-    source: "https://commons.wikimedia.org/wiki/File:Seville_April_2019-1.jpg",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
   },
@@ -537,9 +843,9 @@ export const photos = {
   },
   paella: {
     image: paella,
-    alt: "A pan of Valencian paella with green beans",
-    artist: "Jan Harenburg",
-    source: "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg",
+    alt: "A cook adds a bunch of rosemary to a wide pan of paella over open flames",
+    artist: "Carlos Delgado",
+    source: "https://commons.wikimedia.org/wiki/File:Concurso_Internacional_de_Paella_de_Sueca_2016_-_11.jpg",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
   },

@@ -87,6 +87,17 @@ export const sources = {
     publisher: "International Journal for Equity in Health",
     url: "https://link.springer.com/article/10.1186/s12939-025-02435-0",
   },
+  partalDome: {
+    title: "The Alhambra Cupola",
+    publisher: "Museum for Islamic Art, Berlin",
+    url: "https://islamic-art.smb.museum/en/story/The-Alhambra-Cupola-in-the-Museum-for-Islamic-Art",
+  },
+  prado: {
+    title: "How the Spanish Republic saved the Prado's masterpieces",
+    publisher: "The Art Newspaper",
+    url: "https://www.theartnewspaper.com/2016/06/01/how-the-spanish-republic-saved-the-prados-masterpieces",
+  },
+  torreOro: wikipedia("Torre del Oro", "Torre_del_Oro"),
   wikiMezquita: wikipedia(
     "Mosque–Cathedral of Córdoba",
     "Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba",

@@ -22,15 +22,23 @@ export const metadata: Metadata = {
     default: "Places Around the World",
     template: "%s | Places Around the World",
   },
-  description: "An exploration of places, history, and culture.",
+  description: "A picture journal of the places I want to see.",
 };
 
 // The navigation only needs names and links, not the full content.
-const navigation = countries.map(({ name, href, sections }) => ({
-  name,
-  href,
-  sections,
-}));
+const navigation = countries.map(
+  ({ name, href, destinations, themes }) => ({
+    name,
+    href,
+    sections: [
+      ...destinations.map((city) => ({
+        name: city.name,
+        href: `${href}/${city.slug}`,
+      })),
+      ...themes,
+    ],
+  }),
+);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -43,15 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteNav countries={navigation} />
         </Suspense>
         <main className="flex-1">{children}</main>
-        <footer className="bg-charcoal text-ivory">
-          <div className="wrap flex flex-wrap items-baseline justify-between gap-6 py-12">
-            <p className="font-serif text-2xl font-semibold">
-              Places Around the World
-            </p>
-            <Link href="/credits" className="text-link">
-              Photo credits
-            </Link>
-          </div>
+        <footer className="px-5 py-10 text-center text-sm text-muted">
+          <Link href="/credits" className="quiet-link">
+            Photo credits
+          </Link>
         </footer>
       </body>
     </html>

@@ -1,51 +1,70 @@
 import { photos } from "./photos";
-import type { Photo } from "./types";
+import { spain } from "./spain";
+import { places } from "./spain/places";
+import { mestallaWhy } from "./spain/valencia";
+import type { Scene } from "./types";
 
-type Feature = {
-  title: string;
-  text: string;
-  href: string;
-  link: string;
-  photo: Photo;
+// Borrows a photo story from a destination page and links back to it.
+function from(slug: string, id: string): Scene {
+  const city = spain.destinations.find((candidate) => candidate.slug === slug);
+  const scene = city?.scenes.find((candidate) => candidate.id === id);
+  if (!city || !scene) throw new Error(`Unknown scene: ${slug}/${id}`);
+  return {
+    ...scene,
+    more: undefined,
+    link: { label: `See ${city.name}`, href: `${spain.href}/${slug}` },
+  };
+}
+
+export const homeHero: Scene = {
+  id: "lagoon",
+  photo: photos.albuferaSunset,
+  title: "The little sea",
+  place: "Albufera, Valencia",
+  text: [
+    "Every evening the sky falls into this lagoon just south of Valencia. Its name comes from the Arabic for “the little sea”.",
+    "Rice fields ring the water, and this is the landscape that gave the world paella. Boatmen will take you out to do nothing but watch the light go.",
+  ],
+  link: { label: "See Valencia", href: "/spain/valencia" },
 };
 
-export const discoveries: Feature[] = [
-  {
-    title: "The capital that disappeared",
-    text: "Medina Azahara was the seat of a caliph. About 70 years after it was begun it lay in ruins, and only around a tenth has been excavated.",
-    href: "/spain/medina-azahara",
-    link: "Visit the buried city",
-    photo: photos.medinaView,
-  },
-  {
-    title: "A tower you could climb on horseback",
-    text: "Inside Seville's Giralda there are ramps where you would expect stairs, wide enough for a rider.",
-    href: "/spain/giralda",
-    link: "Climb the Giralda",
-    photo: photos.giralda,
-  },
-  {
-    title: "A court that still meets about water",
-    text: "On Thursdays in Valencia, farmers settle irrigation disputes in public, in a tradition UNESCO traces to al-Andalus.",
-    href: "/spain/valencia#water-tribunal",
-    link: "Sit in on the tribunal",
-    photo: photos.tribunal,
-  },
+export const wanderings: Scene[] = [
+  from("seville", "flamenco"),
+  from("cordoba", "flower-lane"),
+  from("valencia", "arts-and-sciences"),
+  from("granada", "honeycomb"),
+  from("granada", "darro"),
+  from("cordoba", "roman-bridge"),
+  from("valencia", "fallas"),
+  from("granada", "bathhouse"),
+  from("seville", "feria"),
+  from("granada", "sierra-nevada"),
+  from("cordoba", "patio"),
+  from("valencia", "food"),
+  from("seville", "triana"),
+  from("seville", "canal"),
+  from("cordoba", "gold-script"),
+  from("valencia", "el-carmen"),
 ];
 
-export const stories: Feature[] = [
+const why = (slug: string) => {
+  const place = places.find((candidate) => candidate.slug === slug);
+  if (!place) throw new Error(`Unknown place: ${slug}`);
+  return { name: place.name, why: place.travel.why };
+};
+
+// The landmarks on the wish list, each with the reason it is there.
+export const wishList: { scene: Scene; name: string; why: string }[] = [
+  { scene: from("cordoba", "mezquita"), ...why("mezquita") },
+  { scene: from("granada", "alhambra"), ...why("alhambra") },
+  { scene: from("seville", "giralda"), ...why("giralda") },
   {
-    title: "The singer who changed Córdoba",
-    text: "Ziryab arrived in 822 and became the star of the court. What he really did, and what legend added later, are two different stories.",
-    href: "/spain/culture#music",
-    link: "Read about music in al-Andalus",
-    photo: photos.bayad,
+    scene: from("valencia", "mestalla"),
+    name: "Mestalla Stadium",
+    why: mestallaWhy,
   },
-  {
-    title: "A year of work, burned in a night",
-    text: "Every March, Valencia fills its streets with giant sculptures and then sets fire to nearly all of them.",
-    href: "/spain/valencia#fallas",
-    link: "See Fallas",
-    photo: photos.crema,
-  },
+  { scene: from("cordoba", "medina-azahara"), ...why("medina-azahara") },
+  { scene: from("granada", "generalife"), ...why("generalife") },
+  { scene: from("seville", "real-alcazar"), ...why("real-alcazar") },
+  { scene: from("granada", "albaicin"), ...why("albaicin") },
 ];

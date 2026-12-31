@@ -32,9 +32,6 @@ export type TimelineEvent = {
   aside?: Aside;
 };
 
-// A proportional segment on the bar above a timeline.
-export type Period = { label: string; from: number; to: number; eventId: string };
-
 export type Story = {
   id: string;
   title: string;
@@ -58,7 +55,7 @@ export type Person = {
 };
 
 export type TravelNotes = {
-  // Why it is on the list. Shown on the homepage bucket list.
+  // Why it is on the list. Shown on the homepage.
   why: string;
   goodToKnow: string[];
   // Fill these in after the trip.
@@ -71,29 +68,52 @@ export type Place = {
   name: string;
   city: string;
   date: string;
-  tagline: string;
-  hero: Photo;
-  // "wide" fills the screen. "tall" sits a portrait photo beside the title.
-  heroLayout: "wide" | "tall";
-  tone: "terracotta" | "olive" | "sand" | "charcoal";
   background: string[];
   builders: string[];
   design: string[];
-  designPhotos: [Photo, Photo];
   figures: Figure[];
   role: string[];
   changes: { when: string; what: string }[];
   remains: string[];
-  remainsPhoto: Photo;
   aside: Aside;
   travel: TravelNotes;
+};
+
+// A photo and the story behind it. This is the building block of every page.
+export type Scene = {
+  id: string;
+  photo: Photo;
+  title: string;
+  // Shown above the title when the photo is open, such as "Granada".
+  place?: string;
+  // Aim for 40 to 80 words in total. Longer writing belongs in "more".
+  text: string[];
+  aside?: Aside;
+  // A link to another page, shown under the text.
+  link?: { label: string; href: string };
+  // Optional sections, closed until someone opens them.
+  more?: Detail[];
+};
+
+export type Detail = {
+  title: string;
+  text?: string[];
+  rows?: { label: string; text: string; href?: string }[];
+};
+
+export type Destination = {
+  slug: string;
+  name: string;
+  line: string;
+  hero: Scene;
+  scenes: Scene[];
   sources: Source[];
 };
 
 export type Country = {
   name: string;
   href: string;
-  // Links shown under the main tabs while browsing this country.
-  sections: { name: string; href: string }[];
-  places: Place[];
+  destinations: Destination[];
+  // Photo collections about the whole country.
+  themes: { name: string; href: string }[];
 };

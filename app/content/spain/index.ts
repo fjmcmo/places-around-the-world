@@ -1,15 +1,16 @@
 import type { Country } from "../types";
-import { places } from "./places";
+import { cordoba } from "./cordoba";
+import { granada } from "./granada";
+import { seville } from "./seville";
+import { valencia } from "./valencia";
 
 export const spain: Country = {
   name: "Spain",
   href: "/spain",
-  sections: [
-    { name: "Introduction", href: "/spain" },
-    { name: "Places", href: "/spain#places" },
+  destinations: [cordoba, granada, seville, valencia],
+  themes: [
+    { name: "Al-Andalus", href: "/spain/history" },
     { name: "Architecture", href: "/spain/architecture" },
-    { name: "Culture and people", href: "/spain/culture" },
-    { name: "Valencia", href: "/spain/valencia" },
+    { name: "People and culture", href: "/spain/culture" },
   ],
-  places,
 };

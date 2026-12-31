@@ -2,10 +2,7 @@
 
 @theme inline {
   --color-ivory: #f8f3e9;
-  --color-sand: #eadfca;
-  --color-stone: #cdbb9c;
   --color-terracotta: #a2452a;
-  --color-olive: #5b5f3a;
   --color-charcoal: #2a2724;
   --color-muted: #665c51;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
@@ -17,7 +14,8 @@
 }
 
 html {
-  scroll-padding-top: 8rem;
+  scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -69,13 +67,27 @@ p {
   }
 }
 
+@utility quiet-link {
+  cursor: pointer;
+  text-underline-offset: 0.5em;
+  transition: color 0.2s;
+  &:hover {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+  }
+}
+
+/* The page behind an open photo should not scroll. */
+html:has(.exhibit[open]) {
+  overflow: hidden;
+}
+
 summary::-webkit-details-marker {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: smooth;
     interpolate-size: allow-keywords;
   }
 
@@ -91,6 +103,18 @@ summary::-webkit-details-marker {
     block-size: auto;
   }
 
+  .exhibit[open] {
+    animation: appear 0.35s ease;
+  }
+
+  .exhibit-photo img {
+    animation: appear 0.6s ease;
+  }
+
+  .exhibit-story {
+    animation: settle 0.6s ease;
+  }
+
   /* Photos ease into place as they scroll into view. No JavaScript needed. */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -104,6 +128,19 @@ summary::-webkit-details-marker {
       animation-timeline: scroll();
       animation-range: 0 100vh;
     }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
   }
 }
 

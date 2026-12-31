@@ -1,19 +1,5 @@
 import { photos } from "../photos";
-import type { Period, TimelineEvent } from "../types";
-
-export const periods: Period[] = [
-  { label: "Conquest", from: 711, to: 756, eventId: "conquest" },
-  { label: "Emirate of Córdoba", from: 756, to: 929, eventId: "emirate" },
-  { label: "Caliphate", from: 929, to: 1031, eventId: "caliphate" },
-  { label: "Taifas", from: 1031, to: 1086, eventId: "taifas" },
-  {
-    label: "Almoravids and Almohads",
-    from: 1086,
-    to: 1238,
-    eventId: "almoravids-almohads",
-  },
-  { label: "Nasrid Granada", from: 1238, to: 1492, eventId: "nasrids" },
-];
+import type { TimelineEvent } from "../types";
 
 export const alAndalus: TimelineEvent[] = [
   {

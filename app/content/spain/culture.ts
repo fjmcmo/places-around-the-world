@@ -19,8 +19,8 @@ export const culture: Story[] = [
   {
     id: "science-and-mathematics",
     title: "Science and mathematics",
-    photo: photos.tiles,
-    caption: "Practical geometry at work in the Alhambra.",
+    photo: photos.ambassadors,
+    caption: "Geometry overhead: the Hall of the Ambassadors, Alhambra.",
     text: [
       "Mathematics had daily uses: dividing inheritances, surveying land, finding the direction of Mecca. Maslama al-Majriti adapted the astronomical tables of al-Khwarizmi for Córdoba around the year 1000.",
       "In 11th-century Toledo, al-Zarqali designed an astrolabe that worked at any latitude. Translated into Latin, works from al-Andalus helped bring algebra, astronomy and Hindu-Arabic numerals to the rest of Europe.",
@@ -54,9 +54,8 @@ export const culture: Story[] = [
   {
     id: "education-and-literature",
     title: "Education and literature",
-    photo: photos.hakam,
-    caption:
-      "A silver dirham of al-Hakam II, the caliph remembered for his library.",
+    photo: photos.mezquitaMaqsura,
+    caption: "The part of the Mezquita added by al-Hakam II, the book collector.",
     text: [
       "Children learned to read with the Qur'an, and mosques were places of advanced study. Al-Hakam II sent agents across the Islamic world to buy books. Lubna of Córdoba, a scholar and scribe, worked at his court.",
       "Poetry was a social skill. Princess Wallada of Córdoba is remembered for her literary gatherings and sharp verses. Andalusi poets also created the muwashshah, a song form that could end in everyday Romance speech.",
@@ -113,7 +112,7 @@ export const people: Person[] = [
       "Born into the Umayyad family in Syria, he survived the massacre that ended his dynasty's rule in 750. After about five years on the run he crossed to Spain, defeated its governor in 756 and ruled for 32 years.",
     significance:
       "He turned a distant province into an independent state and began the great mosque of Córdoba. A rival caliph is said to have called him “the falcon of Quraysh” for having done it alone.",
-    places: [{ name: "Mezquita", href: "/spain/mezquita" }],
+    places: [{ name: "Mezquita", href: "/spain/cordoba#mezquita" }],
     aside: {
       kind: "Legend",
       text: "A poem in which he addresses a palm tree, an exile like himself, is attributed to him. It is one of the best-loved poems of al-Andalus, though its authorship cannot be proven.",
@@ -132,8 +131,8 @@ export const people: Person[] = [
     significance:
       "His reign of nearly 50 years was the political peak of al-Andalus. He built Medina Azahara and kept up diplomacy with both Constantinople and the German court.",
     places: [
-      { name: "Medina Azahara", href: "/spain/medina-azahara" },
-      { name: "Mezquita", href: "/spain/mezquita" },
+      { name: "Medina Azahara", href: "/spain/cordoba#medina-azahara" },
+      { name: "Mezquita", href: "/spain/cordoba#mezquita" },
     ],
   },
   {
@@ -148,8 +147,8 @@ export const people: Person[] = [
     significance:
       "He extended the great mosque with its mihrab and mosaics, supported schools, and gathered one of the most famous libraries of the Middle Ages. He left the throne to a child, which opened the way for al-Mansur.",
     places: [
-      { name: "Mezquita", href: "/spain/mezquita" },
-      { name: "Medina Azahara", href: "/spain/medina-azahara" },
+      { name: "Mezquita", href: "/spain/cordoba#mezquita" },
+      { name: "Medina Azahara", href: "/spain/cordoba#medina-azahara" },
     ],
     aside: {
       kind: "Debated",
@@ -168,8 +167,8 @@ export const people: Person[] = [
     significance:
       "The Ring of the Dove, his book on love, is honest, funny and full of real people. He also wrote on law, history and comparative religion, and argued so sharply that his books were burned in Seville.",
     places: [
-      { name: "Medina Azahara", href: "/spain/medina-azahara" },
-      { name: "Mezquita", href: "/spain/mezquita" },
+      { name: "Medina Azahara", href: "/spain/cordoba#medina-azahara" },
+      { name: "Mezquita", href: "/spain/cordoba#mezquita" },
     ],
   },
   {
@@ -184,8 +183,8 @@ export const people: Person[] = [
     significance:
       "He wrote commentaries on nearly all of Aristotle and argued that philosophy and religion do not contradict each other. In Latin and Hebrew translation his work transformed European universities.",
     places: [
-      { name: "Mezquita", href: "/spain/mezquita" },
-      { name: "Giralda", href: "/spain/giralda" },
+      { name: "Mezquita", href: "/spain/cordoba#mezquita" },
+      { name: "Giralda", href: "/spain/seville#giralda" },
     ],
   },
   {
@@ -201,8 +200,8 @@ export const people: Person[] = [
     significance:
       "He was long mocked as the man who lost Granada. More recent historians stress how few choices he had, and that he negotiated terms meant to protect his people. His date of death is uncertain.",
     places: [
-      { name: "Alhambra", href: "/spain/alhambra" },
-      { name: "Albaicín", href: "/spain/albaicin" },
+      { name: "Alhambra", href: "/spain/granada#alhambra" },
+      { name: "Albaicín", href: "/spain/granada#albaicin" },
     ],
     aside: {
       kind: "Legend",

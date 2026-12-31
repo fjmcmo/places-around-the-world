@@ -3,6 +3,7 @@ import albaicin from "./photos/albaicin.jpg";
 import alhambra from "./photos/alhambra.jpg";
 import arrayanes from "./photos/arrayanes.jpg";
 import medinaAzahara from "./photos/medina-azahara.jpg";
+import mestalla from "./photos/mestalla.jpg";
 import mezquita from "./photos/mezquita.jpg";
 
 export type Photo = {
@@ -25,7 +26,8 @@ export type Place = {
 
 export type City = {
   name: string;
-  muslimRule: string;
+  // Only for cities on the Muslim Spain part of the trip.
+  muslimRule?: string;
   places: Place[];
 };
 
@@ -127,6 +129,29 @@ export const spain: Country = {
                 "https://commons.wikimedia.org/wiki/File:El_Albayz%C3%ADn_panorama_(2010).jpg",
               license: "CC BY 2.0",
               licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "Valencia",
+      places: [
+        {
+          id: "mestalla",
+          name: "Mestalla Stadium",
+          built: "Opened in 1923",
+          summary:
+            "The home of Valencia CF for more than a century, known for its steep stands and loud crowds. The club plans to move to a new stadium in summer 2027, so 2026–27 is expected to be its last league season here.",
+          photos: [
+            {
+              image: mestalla,
+              alt: "A full Mestalla Stadium under a red and orange sunset before a match",
+              artist: "Byxelized",
+              source:
+                "https://commons.wikimedia.org/wiki/File:Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg",
+              license: "CC BY-SA 4.0",
+              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
             },
           ],
         },

@@ -4,7 +4,7 @@ import { spain } from "../places";
 
 export const metadata: Metadata = {
   title: "Spain | Places Around the World",
-  description: "Places I want to visit in Córdoba and Granada.",
+  description: "Places I want to visit in Córdoba, Granada and Valencia.",
 };
 
 export default function SpainPage() {
@@ -14,14 +14,16 @@ export default function SpainPage() {
         Spain
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Exploring Muslim Spain through Córdoba and Granada.
+        Muslim Spain in Córdoba and Granada, and soccer in Valencia.
       </p>
 
       {spain.cities.map((city) => (
         <section key={city.name} className="mt-14">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-accent pb-3">
             <h2 className="text-2xl font-semibold">{city.name}</h2>
-            <p className="text-muted">Muslim rule: {city.muslimRule}</p>
+            {city.muslimRule && (
+              <p className="text-muted">Muslim rule: {city.muslimRule}</p>
+            )}
           </div>
           <ul className="mt-8 space-y-10">
             {city.places.map((place) => (

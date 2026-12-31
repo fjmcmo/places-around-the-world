@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import albaicin from "./photos/albaicin.jpg";
 import alhambra from "./photos/alhambra.jpg";
 import arrayanes from "./photos/arrayanes.jpg";
-import cristoDeLaLuz from "./photos/cristo-de-la-luz.jpg";
 import medinaAzahara from "./photos/medina-azahara.jpg";
 import mezquita from "./photos/mezquita.jpg";
 
@@ -75,30 +74,6 @@ export const spain: Country = {
               artist: "Daniel Villafruela",
               source:
                 "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba-Medinat_al-Zahra-Gran_p%C3%B3rtico_y_Plaza_de_armas-20110917.jpg",
-              license: "CC BY-SA 4.0",
-              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      name: "Toledo",
-      muslimRule: "c. 711–1085",
-      places: [
-        {
-          id: "cristo-de-la-luz",
-          name: "Mosque of Cristo de la Luz",
-          built: "999",
-          summary:
-            "A small brick mosque that became a church after the Christian conquest. It is the city's best surviving building from the Muslim period, with interlaced arches outside and horseshoe arches within.",
-          photos: [
-            {
-              image: cristoDeLaLuz,
-              alt: "The brick facade of the Mosque of Cristo de la Luz, with rows of decorative arches",
-              artist: "Fernando",
-              source:
-                "https://commons.wikimedia.org/wiki/File:Cristo_de_la_Luz_2025_Fa%C3%A7ade.jpg",
               license: "CC BY-SA 4.0",
               licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
             },

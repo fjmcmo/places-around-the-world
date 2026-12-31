@@ -4,7 +4,7 @@ import { spain } from "../places";
 
 export const metadata: Metadata = {
   title: "Spain | Places Around the World",
-  description: "Places I want to visit in Córdoba, Toledo and Granada.",
+  description: "Places I want to visit in Córdoba and Granada.",
 };
 
 export default function SpainPage() {
@@ -14,7 +14,7 @@ export default function SpainPage() {
         Spain
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-        Exploring Muslim Spain through Córdoba, Toledo and Granada.
+        Exploring Muslim Spain through Córdoba and Granada.
       </p>
 
       {spain.cities.map((city) => (

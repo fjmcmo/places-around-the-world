@@ -1,35 +1,36 @@
-import { cities } from "./places";
+import Image from "next/image";
+import Link from "next/link";
+import { gallery } from "./places";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-      <header>
-        <p className="font-medium text-accent">Places Around the World</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Muslim Spain
-        </h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
-          Places I want to visit in Córdoba, Toledo and Granada.
-        </p>
-      </header>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 sm:py-16">
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
+        Places Around the World
+      </h1>
+      <p className="mt-4 text-lg text-muted">Places I want to see one day.</p>
 
-      {cities.map((city) => (
-        <section key={city.name} className="mt-16">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-accent pb-3">
-            <h2 className="text-2xl font-semibold">{city.name}</h2>
-            <p className="text-muted">Muslim rule: {city.muslimRule}</p>
-          </div>
-          <ul className="divide-y divide-line">
-            {city.places.map((place) => (
-              <li key={place.name} className="py-6">
-                <h3 className="text-lg font-semibold">{place.name}</h3>
-                <p className="mt-1 text-sm text-muted">{place.built}</p>
-                <p className="mt-2 leading-7">{place.description}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ul className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {gallery.map(({ country, city, place, photo }, index) => (
+          <li key={photo.source}>
+            <Link href={`${country.href}#${place.id}`} className="group block">
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                loading={index < 3 ? "eager" : "lazy"}
+                className="aspect-[3/2] w-full rounded-lg object-cover"
+              />
+              <p className="mt-3 font-semibold group-hover:text-accent">
+                {place.name}
+              </p>
+              <p className="text-sm text-muted">
+                {city.name}, {country.name}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

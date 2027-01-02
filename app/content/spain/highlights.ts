@@ -1,8 +1,7 @@
-import { photos } from "./photos";
-import { spain } from "./spain";
-import { places } from "./spain/places";
-import { mestallaWhy } from "./spain/valencia";
-import type { Scene } from "./types";
+import type { Scene } from "../types";
+import { spain } from ".";
+import { places } from "./places";
+import { mestallaWhy } from "./valencia";
 
 // Borrows a photo story from a destination page and links back to it.
 function from(slug: string, id: string): Scene {
@@ -15,18 +14,6 @@ function from(slug: string, id: string): Scene {
     link: { label: `See ${city.name}`, href: `${spain.href}/${slug}` },
   };
 }
-
-export const homeHero: Scene = {
-  id: "lagoon",
-  photo: photos.albuferaSunset,
-  title: "The little sea",
-  place: "Albufera, Valencia",
-  text: [
-    "Every evening the sky falls into this lagoon just south of Valencia. Its name comes from the Arabic for “the little sea”.",
-    "Rice fields ring the water, and this is the landscape that gave the world paella. Boatmen will take you out to do nothing but watch the light go.",
-  ],
-  link: { label: "See Valencia", href: "/spain/valencia" },
-};
 
 export const wanderings: Scene[] = [
   from("seville", "flamenco"),

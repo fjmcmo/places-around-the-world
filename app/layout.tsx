@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteNav countries={navigation} />
         </Suspense>
         <main className="flex-1">{children}</main>
-        <footer className="px-5 py-10 text-center text-sm text-muted">
+        <footer className="px-5 py-5 text-center text-sm text-muted">
           <Link href="/credits" className="quiet-link">
             Photo credits
           </Link>

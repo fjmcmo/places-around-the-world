@@ -10,7 +10,8 @@ Every page is a gallery. Every photo is a **scene**: a picture with a title and 
 
 - `app/content/` holds the writing. Each city in Spain has its own file in `app/content/spain/`.
 - `app/photos/` holds the images. `app/content/photos.ts` lists each one with its description and credit.
-- `app/content/home.ts` chooses what appears on the homepage.
+- `app/content/map.ts` lists the places you can click on the homepage map.
+- `app/content/spain/highlights.ts` chooses the landmarks and photos on the Spain page.
 - `app/components/` holds the gallery (`mosaic.tsx`) and the photo viewer (`exhibit.tsx`).
 
 ## Add a photo
@@ -45,4 +46,5 @@ Create a file like `granada.ts` and add it to `destinations` in `app/content/spa
 
 1. Create `app/content/<country>/` with a `Country` object like the one in `app/content/spain/index.ts`.
 2. Add it to `app/content/countries.ts` to create its tab.
-3. Create `app/<country>/page.tsx` and `app/<country>/[city]/page.tsx`, using the Spain files as a model.
+3. Add it to `app/content/map.ts` to make it clickable on the homepage map.
+4. Create `app/<country>/page.tsx` and `app/<country>/[city]/page.tsx`, using the Spain files as a model.

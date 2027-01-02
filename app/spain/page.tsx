@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Exhibit } from "../components/exhibit";
+import { Mosaic } from "../components/mosaic";
 import { Opening } from "../components/opening";
 import { PhotoLink } from "../components/photo-link";
+import { WishList } from "../components/wish-list";
 import { photos } from "../content/photos";
 import { spain } from "../content/spain";
+import { wanderings, wishList } from "../content/spain/highlights";
 import type { Scene } from "../content/types";
 
 const line = "Four cities, eight centuries of al-Andalus, one long evening.";
@@ -26,12 +29,16 @@ const [cordoba, granada, seville, valencia] = spain.destinations;
 const [history, architecture, culture] = spain.themes;
 const half = "(min-width: 768px) 60vw, 100vw";
 
+const scenes = [
+  opening,
+  ...wishList.map(({ scene }) => scene),
+  ...wanderings,
+];
+
 export default function SpainPage() {
   return (
-    <>
-      <Exhibit scenes={[opening]}>
-        <Opening scene={opening} title={spain.name} line={line} />
-      </Exhibit>
+    <Exhibit scenes={scenes}>
+      <Opening scene={opening} title={spain.name} line={line} />
 
       <h2 className="sr-only">Cities</h2>
       <div className="grid gap-2 pt-2 sm:gap-5 sm:pt-5 md:grid-cols-12">
@@ -63,6 +70,16 @@ export default function SpainPage() {
         />
       </div>
 
+      <WishList items={wishList} />
+
+      <section className="pt-20 sm:pt-32">
+        <h2 className="px-5 text-center text-4xl sm:text-6xl">Wander</h2>
+        <p className="mt-4 px-5 pb-10 text-center text-muted sm:pb-16">
+          Choose any photo for its story.
+        </p>
+        <Mosaic scenes={wanderings} />
+      </section>
+
       <h2 className="px-5 pt-24 pb-10 text-center text-4xl sm:pt-36 sm:pb-16 sm:text-6xl">
         Look closer
       </h2>
@@ -88,6 +105,6 @@ export default function SpainPage() {
           className="aspect-4/3 md:col-span-2 md:aspect-21/9"
         />
       </div>
-    </>
+    </Exhibit>
   );
 }

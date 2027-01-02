@@ -3,6 +3,7 @@
 @theme inline {
   --color-ivory: #f8f3e9;
   --color-terracotta: #a2452a;
+  --color-land: #e2d5bc;
   --color-charcoal: #2a2724;
   --color-muted: #665c51;
   --font-sans: var(--font-geist-sans), Arial, sans-serif;
@@ -115,6 +116,12 @@ summary::-webkit-details-marker {
     animation: settle 0.6s ease;
   }
 
+  .map-pulse {
+    animation: pulse 2.4s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
   /* Photos ease into place as they scroll into view. No JavaScript needed. */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -141,6 +148,17 @@ summary::-webkit-details-marker {
   from {
     opacity: 0;
     translate: 0 0.75rem;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+    scale: 0.3;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
   }
 }
 
